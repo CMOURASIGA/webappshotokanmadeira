@@ -303,7 +303,7 @@ export function ChampionshipDetail() {
   // Padrão limpo sem emojis (evita corrupção de caracteres no WhatsApp Web e Android)
   const generateWhatsAppReceiptUrl = () => {
     if (!completedRegistration || !championship) return "#";
-    const rawNumber = config.whatsapp || "5521973681109";
+    const rawNumber = config.whatsapp || "5521968384077";
     const cleanNumber = rawNumber.replace(/\D/g, "");
     const modalidadesEvento = formatModalidadesList(championship.modalidades);
 

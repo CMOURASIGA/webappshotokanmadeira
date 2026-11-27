@@ -89,7 +89,7 @@ function extractCleanUrl(rawUrl: string): string {
 export function AppDataProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<AppData>({
     config: {
-      whatsapp: "5521973681109",
+      whatsapp: "5521968384077",
       pix: "21973681109",
       logo: "https://i.imgur.com/fECU6ud.png"
     },
@@ -116,7 +116,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         
         const parsedConfig = Papa.parse(configCsv, { header: true }).data as any[];
         const configObj: AppConfig = {
-          whatsapp: "5521973681109", // default fallbacks
+          whatsapp: "5521968384077", // default fallbacks
           pix: "21973681109",
           logo: "https://i.imgur.com/fECU6ud.png"
         };
@@ -125,7 +125,11 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
           if (!row.chave) return;
           const key = row.chave.toLowerCase().trim();
           const value = (row.valor || "").trim();
-          if (key === "whatsapp") configObj.whatsapp = value;
+          if (key === "whatsapp") {
+            const digits = value.replace(/\D/g, "");
+            const normalized = digits.length === 11 ? `55${digits}` : digits;
+            if (/^55\d{11}$/.test(normalized)) configObj.whatsapp = normalized;
+          }
           if (key === "pix") configObj.pix = value;
           if (key === "logo" && value) configObj.logo = extractCleanUrl(value);
           if (key === "google_analytics_id" && value) configObj.googleAnalyticsId = value;

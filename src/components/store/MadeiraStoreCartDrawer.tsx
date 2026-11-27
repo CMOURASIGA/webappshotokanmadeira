@@ -294,7 +294,7 @@ export function MadeiraStoreCartDrawer() {
 
   const generateWhatsAppUrl = () => {
     if (!createdOrder) return "#";
-    const rawNumber = config.whatsapp || "5521973681109";
+    const rawNumber = config.whatsapp || "5521968384077";
     const cleanNumber = rawNumber.replace(/\D/g, "");
 
     const msg = `${copy.whatsappIntro}\n\n` +
