@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ChevronLeft, ChevronRight, Images, Loader2, X, AlertCircle, PlayCircle } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
+import { ResponsiveVideo } from "../components/ResponsiveVideo";
 
 type GalleryPhoto = {
   id: string;
@@ -12,6 +13,9 @@ type GalleryPhoto = {
   previewUrl?: string;
   mimeType?: string;
   mediaType?: "image" | "video";
+  videoWidth?: number;
+  videoHeight?: number;
+  videoMediaMetadata?: { width?: number; height?: number };
 };
 
 type GalleryPayload = {
@@ -188,14 +192,16 @@ export function GalleryDetail() {
             </>
           )}
 
-          <div className="max-w-6xl max-h-[90vh] w-full flex flex-col items-center gap-3 px-10">
+          <div className="max-w-6xl max-h-[90dvh] w-full flex flex-col items-center gap-3 px-10">
             {(selected.mediaType === "video" || selected.mimeType?.startsWith("video/")) ? (
-              <iframe
+              <ResponsiveVideo
+                key={selected.id}
                 src={selected.previewUrl || selected.url}
                 title={selected.name}
-                className="w-full max-w-5xl aspect-video rounded-lg bg-black"
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowFullScreen
+                thumbnailUrl={selected.thumbnailUrl}
+                width={selected.videoWidth ?? selected.videoMediaMetadata?.width}
+                height={selected.videoHeight ?? selected.videoMediaMetadata?.height}
+                modal
               />
             ) : (
               <img

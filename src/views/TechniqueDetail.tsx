@@ -5,6 +5,7 @@ import { ArrowLeft, CheckCircle2, XCircle, Info, Star, GraduationCap } from "luc
 import { useAppData } from "../contexts/AppDataContext";
 import { useStudent } from "../contexts/StudentContext";
 import { useLanguage } from "../i18n/LanguageContext";
+import { ResponsiveVideo } from "../components/ResponsiveVideo";
 
 export function TechniqueDetail() {
   const { id } = useParams();
@@ -121,18 +122,7 @@ export function TechniqueDetail() {
             )}
             {videoUrl && (
               <section className="mb-8">
-                <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-neutral-100 bg-karate-black flex items-center justify-center relative group">
-                  <iframe 
-                    width="100%" 
-                    height="100%" 
-                    src={videoUrl} 
-                    title={`${copy.video} ${tech.nameJp}`}
-                    frameBorder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                    allowFullScreen
-                    className="absolute inset-0 w-full h-full"
-                  ></iframe>
-                </div>
+                <ResponsiveVideo key={videoUrl} src={videoUrl} title={`${copy.video} ${tech.nameJp}`} />
               </section>
             )}
             <section>
